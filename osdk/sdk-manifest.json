@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-360-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic3600",
+  "ontologySha256": "cdd5f83b8cab2c91807839d010e1abeb9b0d8d636f149bc3522215f739747230",
+  "ontologyMetadataSha256": "5d14cc7bdbff3fdf23622e4ffba1463f1f62f7dc9ab7c31a450c77d874ff6ea0",
+  "sdkTreeSha256": "9294d2e6f112bae98fc967b2d7594824a439020449886b27cd4b3cedca0ad69d",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "0460fdd60172b903b2446b3f99f6e5a29a84262759e2b1f4625c83c3f88af94c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "f77c653a9cbeb9ef6e494e06eebf6556ce4cf6078c33d0c3784d4a133dfdbc06"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "09db0765f7531b88b6cc335d29c10dd2ec050fa7f005344294d9c1e3d44a0fa1"
+    },
+    {
+      "path": "sdk/ontology/actions/calibrateTreatmentPhase.ts",
+      "sha256": "8af1f46475ca6fb17eff9c1baad6c8a092d648a1db4f817c4afaa34be2eb6d1b"
+    },
+    {
+      "path": "sdk/ontology/actions/publishSafetyReport.ts",
+      "sha256": "e8a37621c82c3fcf9ba254e7fd95798b7b9c4c86dcac92b6711863e359c85ba7"
+    },
+    {
+      "path": "sdk/ontology/actions/registerIntakeSite.ts",
+      "sha256": "9819f20591f6462d98d723117bf441f958443893a83df9e4a6b9ace0ea0d8157"
+    },
+    {
+      "path": "sdk/ontology/actions/screenThresholdBreach.ts",
+      "sha256": "d507bfed3d62aca260363b97d13a03583c6dc7fe35d531e4068573153dc85e68"
+    },
+    {
+      "path": "sdk/ontology/actions/suppressAlert.ts",
+      "sha256": "564b2c07dd0b3c3771ee3856752081611f07704ca01d48ec2b4ad2f06ae30f98"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e97880194926dd8bd8e6fc84ce22190f56c08600ff6473c7709c77c540444bfc"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b70cbfc835055903e61e7c96c6ca0219715e0b61d4c53449b9219231507a307f"
+    },
+    {
+      "path": "sdk/ontology/objects/AlertSuppression.ts",
+      "sha256": "52d34dda1c0f312d2da97fc7330afbbc6e78d3b573d587b4155724fe1237add4"
+    },
+    {
+      "path": "sdk/ontology/objects/JurisdictionAssessment.ts",
+      "sha256": "224a7d752bd251225ae40571dfbed7752ecb1f1cefdd1aca3b16f37fa52d5b09"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyReport.ts",
+      "sha256": "c91779f5745b288ccf3aa7e9e1f5e7c34cd82a3cfa97a1d73145f52d633c8236"
+    },
+    {
+      "path": "sdk/ontology/objects/ThresholdBreach.ts",
+      "sha256": "fe3d76288734cb35b85f294ae7ab6239644268453dc4dcddc359cd279058b0a3"
+    },
+    {
+      "path": "sdk/ontology/objects/TreatmentPhase.ts",
+      "sha256": "51bb4fcb5432e389619332f5b6f9b9ed597e8485c20e870063852b2080e8de01"
+    },
+    {
+      "path": "sdk/ontology/objects/WaterIntakeSite.ts",
+      "sha256": "c23b2e8e777b79912285205a507e7649c5cbacbc7223753047e5a60e78f5bfe1"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
