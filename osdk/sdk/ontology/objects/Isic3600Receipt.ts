@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WaterIntakeSite } from './WaterIntakeSite.js';
-import type { ThresholdBreach } from './ThresholdBreach.js';
+import type { Isic3600SchemeEntry } from './Isic3600SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TreatmentPhase {
+export namespace Isic3600Receipt {
   export type PropertyKeys =
-    | 'chemicalDosagePpm'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastCalibratedAt'
-    | 'phaseCode'
-    | 'phaseOrder'
-    | 'residenceTimeMinutes'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentSite: $SingleLinkAccessor<WaterIntakeSite>;
-    readonly thresholdBreaches: ThresholdBreach.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic3600SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChemicalDosagePpm'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chemicalDosagePpm: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,12 +58,6 @@ export namespace TreatmentPhase {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -76,27 +70,39 @@ export namespace TreatmentPhase {
     /**
      *   property status: active
      *
-     *   display name: 'LastCalibratedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastCalibratedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseCode'
+     *   display name: 'ReceiptId'
      */
-    readonly phaseCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PhaseOrder'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseOrder: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ResidenceTimeMinutes'
+     *   display name: 'RootCid'
      */
-    readonly residenceTimeMinutes: $PropType['integer'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,38 +115,44 @@ export namespace TreatmentPhase {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TreatmentPhase, TreatmentPhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic3600Receipt, Isic3600Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TreatmentPhase.Props = keyof TreatmentPhase.Props,
-  > = $Osdk.Instance<TreatmentPhase, OPTIONS, K>;
+    K extends keyof Isic3600Receipt.Props = keyof Isic3600Receipt.Props,
+  > = $Osdk.Instance<Isic3600Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TreatmentPhase.Props = keyof TreatmentPhase.Props,
+    K extends keyof Isic3600Receipt.Props = keyof Isic3600Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TreatmentPhase extends $ObjectTypeDefinition {
+export interface Isic3600Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TreatmentPhase';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic3600Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TreatmentPhase.ObjectSet;
-    props: TreatmentPhase.Props;
-    linksType: TreatmentPhase.Links;
-    strictProps: TreatmentPhase.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TreatmentPhase';
-    description: 'A discrete phase in the water treatment pipeline (e.g., sedimentation, filtration, disinfection).';
-    displayName: 'Treatment Phase';
+    objectSet: Isic3600Receipt.ObjectSet;
+    props: Isic3600Receipt.Props;
+    linksType: Isic3600Receipt.Links;
+    strictProps: Isic3600Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic3600Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-3600.';
+    displayName: 'ISIC-3600 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,25 +160,24 @@ export interface TreatmentPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentSite: $ObjectMetadata.Link<WaterIntakeSite, false>;
-      thresholdBreaches: $ObjectMetadata.Link<ThresholdBreach, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic3600SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChemicalDosagePpm'
+       *   display name: 'CanonicalTargetId'
        */
-      chemicalDosagePpm: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -182,12 +193,6 @@ export interface TreatmentPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -200,27 +205,39 @@ export interface TreatmentPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastCalibratedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastCalibratedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseCode'
+       *   display name: 'ReceiptId'
        */
-      phaseCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseOrder'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseOrder: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ResidenceTimeMinutes'
+       *   display name: 'RootCid'
        */
-      residenceTimeMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,22 +250,28 @@ export interface TreatmentPhase extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TreatmentPhase';
+    rid: 'ri.Isic3600Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TreatmentPhase = {
+export const Isic3600Receipt = {
   type: 'object',
-  apiName: 'TreatmentPhase',
+  apiName: 'Isic3600Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TreatmentPhase',
+    rid: 'ri.Isic3600Receipt',
   },
-} satisfies TreatmentPhase & { internalDoNotUseMetadata: { rid: string } } as TreatmentPhase;
+} satisfies Isic3600Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic3600Receipt;
