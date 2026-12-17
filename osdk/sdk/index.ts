@@ -1,22 +1,16 @@
-export {
-  calibrateTreatmentPhase,
-  publishSafetyReport,
-  registerIntakeSite,
-  screenThresholdBreach,
-  suppressAlert,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AlertSuppression,
-  JurisdictionAssessment,
-  SafetyReport,
-  ThresholdBreach,
-  TreatmentPhase,
-  WaterIntakeSite,
+  RepositoryAnchor,
+  Isic3600ConceptNode,
+  Isic3600CrosswalkEdge,
+  Isic3600Receipt,
+  Isic3600SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
